@@ -1,59 +1,48 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quiz Master</title><link rel="manifest" href="manifest.json">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz App</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#12355b">
 <style>
-body{font:17px sans-serif;background:#f7f4ee;color:#2b2823;max-width:600px;margin:auto;padding:12px}
-button,input,select{font:inherit;padding:12px;margin:4px 0;border:1px solid #ccc;border-radius:14px;background:#fff;color:#2b2823}
-.w{width:100%;box-sizing:border-box}nav button{width:32%}img{width:96px;height:96px;border-radius:50%;background:#ddd}
-body{padding-bottom:100px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;padding:6px 0}
-nav button{flex:1;width:auto;background:none;border:0;color:#999;font-size:12px;padding:2px;margin:0}
-nav b{display:block;font-size:22px;filter:grayscale(1)}
-nav button.on{color:#fff}nav .on b{filter:none}
-nav button:nth-child(3) b{background:#a94f2d;border-radius:10px;width:46px;margin:auto}
-:root{--bg:#f7f4ee;--card:#fffdf9;--tx:#2b2823;--line:#e4ddd0;--ac:#a94f2d}
-@media(prefers-color-scheme:dark){:root{--bg:#262521;--card:#302f2a;--tx:#eeeae0;--line:#47443d;--ac:#c96f4c}}
-body{background:var(--bg);color:var(--tx)}
-h1,h2,h3{font-family:serif;font-weight:400}
-button,input,select{background:var(--card);color:var(--tx);border-color:var(--line);border-radius:18px}
-nav{background:var(--bg);border-top:1px solid var(--line)}
-nav button{border-radius:0}
-nav button.on{color:var(--ac)}
-nav button:nth-child(3) b{background:var(--ac)}
-</style>
-<nav><button onclick="home();mark(this)"><b>🏠</b>Home</button><button onclick="exams();mark(this)"><b>📝</b>Exams</button><button onclick="ranks();mark(this)"><b>🏆</b>Ranks</button><button onclick="scores();mark(this)"><b>📊</b>Scores</button><button onclick="profile();mark(this)"><b>👤</b>Profile</button></nav>
-<main id="m"></main>
-<script>
-const R=`Mathematics|7×8=56,54,64,48;Square root of 144=12,14,11,72;15% of 200=30,15,35,20;If 2x+3=11, x=4,5,7,3;Angles in a triangle add to=180°,90°,360°,270°
-English|Plural of child=children,childs,childrens,childes;Opposite of ancient=modern,old,antique,early;Past tense of go=went,goed,gone,going;A word that describes a noun=adjective,verb,adverb,pronoun;Synonym of rapid=quick,slow,calm,weak
-Biology|Powerhouse of the cell=mitochondrion,nucleus,ribosome,vacuole;Gas plants take in for photosynthesis=carbon dioxide,oxygen,nitrogen,hydrogen;Organ that pumps blood=heart,liver,lung,kidney;Carrier of genetic information=DNA,fat,starch,water;Red blood cells carry=oxygen,antibodies,bile,urine
-Chemistry|Formula of water=H2O,CO2,O2,NaCl;Symbol for sodium=Na,So,S,N;pH of a neutral solution at 25°C=7,0,14,1;Atomic number counts=protons,neutrons,shells,molecules;Common salt is=sodium chloride,calcium carbonate,potassium nitrate,copper sulphate
-Physics|Unit of force=newton,joule,watt,pascal;Unit of current=ampere,volt,ohm,coulomb;Speed equals=distance ÷ time,time ÷ distance,mass × time,force × distance;Unit of energy=joule,newton,hertz,ampere;Sound cannot travel through=a vacuum,water,steel,air
-Geography|Largest ocean=Pacific,Atlantic,Indian,Arctic;Largest hot desert=Sahara,Kalahari,Gobi,Namib;Line at 0° latitude=Equator,Prime Meridian,Tropic of Cancer,Arctic Circle;Capital of Kenya=Nairobi,Lagos,Accra,Kampala;Instrument that records earthquakes=seismograph,barometer,thermometer,anemometer
-History|World War II ended in=1945,1939,1918,1950;First person on the Moon=Neil Armstrong,Yuri Gagarin,Buzz Aldrin,John Glenn;Ghana became independent in=1957,1960,1963,1945;Pyramids of Giza are in=Egypt,Sudan,Mexico,Iraq;South Africa's first Black president=Nelson Mandela,Thabo Mbeki,Desmond Tutu,Jacob Zuma
-Economics|When price rises, quantity demanded usually=falls,rises,doubles,stays fixed;A general rise in prices=inflation,deflation,recession,taxation;Trading without money=barter,credit,banking,export;A market with one seller=monopoly,oligopoly,duopsony,auction;The basic economic problem=scarcity,surplus,profit,savings
-Government|Branch that makes laws=legislature,executive,judiciary,civil service;Branch that interprets laws=judiciary,legislature,executive,police;Rule by the people=democracy,monarchy,autocracy,oligarchy;Supreme law of a country=constitution,decree,by-law,manifesto;A head of state who inherits power=monarch,president,senator,mayor
-Computer Studies|The brain of a computer=CPU,monitor,keyboard,printer;An input device=mouse,speaker,monitor,projector;Bits in one byte=8,4,16,2;RAM is=temporary memory,permanent storage,an output device,software;An operating system=Android,Google Chrome,Microsoft Word,HTML
-Agriculture|Growing crops and rearing animals=farming,mining,fishing,weaving;A legume=beans,maize,rice,yam;Removing unwanted plants=weeding,pruning,harvesting,sowing;Nutrient legume roots help fix=nitrogen,phosphorus,potassium,calcium;Rearing of bees=apiculture,aquaculture,horticulture,sericulture
-Civic Education|A person with full rights in a country=citizen,tourist,alien,visitor;A civic duty=paying taxes,littering,bribery,vandalism;Choosing leaders by voting=election,census,protest,appointment;Respecting others' views=tolerance,prejudice,apathy,violence;Money paid to government for public services=tax,dowry,profit,interest`.split("\n").map(l=>l.split("|"));
-let me={name:"Student",photo:"",pts:0,hist:[]},t=0,mins=0;
-try{me=JSON.parse(localStorage.q)||me}catch(e){}
-const save=()=>{try{localStorage.q=JSON.stringify(me)}catch(e){}};
-function page(h){clearInterval(t);m.innerHTML=h}
-function add(tag,text,fn){const e=document.createElement(tag);e.textContent=text;e.className="w";e.onclick=fn||null;m.append(e);return e}
-const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-function home(){page("<h1>Quiz Master</h1><p>12 subjects. Tap Exams to start.</p>")}
-function exams(){page("<h2>Exams</h2>");const s=add("select","");[0,5,10].forEach(v=>s.add(new Option(v?v+" minutes":"No timer",v)));s.value=mins;s.onchange=()=>mins=+s.value;R.forEach(r=>add("button",r[0],()=>start(r)))}
-function start([name,data]){const list=mix(data.split(";"));let n=0,score=0,end=Date.now()+mins*60000;
-function finish(){me.pts+=score;me.hist=[name+": "+score+"/"+list.length,...me.hist].slice(0,10);save();page("");add("h2","Score: "+score+"/"+list.length);add("button","Back to exams",exams)}
-function ask(){m.innerHTML="";if(n>=list.length)return finish();const i=list[n].lastIndexOf("="),o=list[n].slice(i+1).split(",");add("h3",list[n].slice(0,i));let done=false;
-mix(o).forEach(c=>add("button",c,ev=>{if(done)return;done=true;if(c===o[0])score++;else ev.target.style.background="#f2a7a0";m.querySelectorAll("button").forEach(b=>{if(b.textContent===o[0])b.style.background="#8fd19e"});add("p",c===o[0]?"✅ Correct":"❌ Answer: "+o[0]);add("button","Next",()=>{n++;ask()})}))}
-page("");ask();if(mins){const c=()=>{const s=Math.ceil((end-Date.now())/1000);document.title=s+"s left";if(s<=0){clearInterval(t);document.title="Quiz Master";finish()}};t=setInterval(c,500)}}
-function ranks(){page("<h2>Leaderboard</h2>");add("p","#1 "+me.name+" · "+me.pts+" pts")}
-function scores(){page("<h2>My scores</h2>");me.hist.forEach(h=>add("p",h))}
-function profile(){page("<center><img id='p'><h2 id='h'></h2><p id='s'></p><input type='file' id='f' accept='image/*'></center>");p.src=me.photo;h.textContent="@"+me.name;s.textContent=me.pts+" points";
-f.onchange=async()=>{const i=await createImageBitmap(f.files[0]),c=document.createElement("canvas"),z=Math.min(i.width,i.height);c.width=c.height=96;c.getContext("2d").drawImage(i,(i.width-z)/2,(i.height-z)/2,z,z,0,0,96,96);me.photo=c.toDataURL("image/jpeg");save();profile()};
-const x=add("input","");x.placeholder="Your name";add("button","Save name",()=>{me.name=x.value.trim()||me.name;save();profile()})}
-function mark(b){document.querySelectorAll("nav button").forEach(x=>x.className=x===b?"on":"")}
-home();mark(document.querySelector("nav button"));
-</script>
-<script src="bot.js"></script>
+:root{--ink:#12355b;--paper:#f3f7fb;--card:#fff;--mark:#ffd23f;--good:#1b7f4b;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:20px}h1{font-size:2rem;line-height:1.15}
+button,textarea{font:inherit;width:100%;border:2px solid var(--ink);border-radius:8px;padding:12px;margin:5px 0;background:var(--card);color:var(--ink)}
+button.go{background:var(--mark);font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button.good{background:var(--good);color:#fff}button.bad{background:var(--bad);color:#fff}
+#help{margin-top:28px;border-top:3px solid var(--ink)}#reply{white-space:pre-wrap}
+</style></head><body><main>
+<div id="screen"></div>
+<section id="help"><h2>Don’t understand?</h2><textarea id="q" rows="3" placeholder="Type your question"></textarea>
+<button id="ask">Ask the AI</button><p id="reply" aria-live="polite"></p></section>
+</main><script>
+let bank = {};
+const $ = id => document.getElementById(id);
+function show(title, items, cls = '') {
+  const s = $('screen'); s.innerHTML = '';
+  const h = document.createElement('h1'); h.textContent = title;
+  const box = document.createElement('div'); box.className = cls;
+  items.forEach(([label, fn, c]) => { const b = document.createElement('button'); b.textContent = label; b.className = c || ''; b.onclick = () => fn(b); box.append(b); });
+  s.append(h, box); return box;
+}
+const home = () => show('Ready to practise?', [['Go to exams', exams, 'go']]);
+const exams = () => show('Choose a subject', [...Object.keys(bank).map(n => [n, () => quiz(n, 0, 0)]), ['Home', home]], 'grid');
+function quiz(name, i, score) {
+  const list = bank[name];
+  if (i === list.length) return show(`You scored ${score} out of ${list.length}`, [['Try again', () => quiz(name,0,0), 'go'], ['Exams', exams]]);
+  const [text, options, right] = list[i]; let done = false;
+  $('q').value = text;
+  const box = show(text, options.map((o, n) => [o, b => {
+    if (done) return; done = true;
+    b.className = n === right ? 'good' : 'bad'; box.children[right].className = 'good';
+    if (n === right) score++;
+    const next = document.createElement('button'); next.textContent = 'Next'; next.className = 'go';
+    next.onclick = () => quiz(name, i + 1, score); box.append(next);
+  }]));
+}
+$('ask').onclick = async () => {
+  const question = $('q').value.trim(); if (!question) return;
+  $('reply').textContent = 'Thinking…';
+  try { const r = await fetch('/ask', {method:'POST', body: JSON.stringify({question})}); $('reply').textContent = (await r.json()).answer; }
+  catch { $('reply').textContent = 'No connection. Try again.'; }
+};
+fetch('questions.json').then(r => r.json()).then(d => { bank = d; home(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body></html>

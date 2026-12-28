@@ -1,0 +1,134 @@
+{
+ "Mathematics": [
+  [
+   "What is 7 × 8?",
+   [
+    "54",
+    "64",
+    "56"
+   ],
+   2
+  ]
+ ],
+ "English": [
+  [
+   "Which word is a verb?",
+   [
+    "Table",
+    "Run",
+    "Blue"
+   ],
+   1
+  ]
+ ],
+ "Biology": [
+  [
+   "Which organ pumps blood?",
+   [
+    "Heart",
+    "Lung",
+    "Liver"
+   ],
+   0
+  ]
+ ],
+ "Chemistry": [
+  [
+   "What is the formula for water?",
+   [
+    "H2O",
+    "O2",
+    "CO2"
+   ],
+   0
+  ]
+ ],
+ "Physics": [
+  [
+   "What is the unit of force?",
+   [
+    "Watt",
+    "Volt",
+    "Newton"
+   ],
+   2
+  ]
+ ],
+ "Geography": [
+  [
+   "Which is the largest ocean?",
+   [
+    "Indian",
+    "Pacific",
+    "Atlantic"
+   ],
+   1
+  ]
+ ],
+ "History": [
+  [
+   "In which year did World War II end?",
+   [
+    "1945",
+    "1918",
+    "1939"
+   ],
+   0
+  ]
+ ],
+ "Computing": [
+  [
+   "What does CPU stand for?",
+   [
+    "Computer Power Unit",
+    "Central Processing Unit",
+    "Central Program Utility"
+   ],
+   1
+  ]
+ ],
+ "Economics": [
+  [
+   "When demand rises and supply stays the same, price usually…",
+   [
+    "Rises",
+    "Falls",
+    "Stays fixed"
+   ],
+   0
+  ]
+ ],
+ "Government": [
+  [
+   "Who makes laws in a democracy?",
+   [
+    "The army",
+    "The legislature",
+    "The police"
+   ],
+   1
+  ]
+ ],
+ "Literature": [
+  [
+   "Who wrote Romeo and Juliet?",
+   [
+    "Dickens",
+    "Shakespeare",
+    "Orwell"
+   ],
+   1
+  ]
+ ],
+ "Agriculture": [
+  [
+   "Which of these is a cereal crop?",
+   [
+    "Carrot",
+    "Maize",
+    "Yam"
+   ],
+   1
+  ]
+ ]
+}
